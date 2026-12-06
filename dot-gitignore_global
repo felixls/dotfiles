@@ -1,0 +1,4 @@
+.tern-project
+.prettierrc
+.ignore
+**/.tool-versions

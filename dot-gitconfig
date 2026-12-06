@@ -1,0 +1,50 @@
+[user]
+	email = email@example.com
+	name = examplename
+[core]
+	excludesFile = ~/.gitignore_global
+	editor = nvim
+
+[alias]
+	permission-reset = !git diff -p -R --no-ext-diff --no-color | grep -E \"^(diff|(old|new) mode)\" --color=never | git apply
+
+[url "git@github.com:"]
+	insteadOf = https://github.com/
+
+[url "git@gitlab.com:"]
+	insteadOf = https://gitlab.com/
+
+[diff]
+  tool = meld
+	guitool = meld
+
+[merge]
+	tool = meld
+
+[mergetool "meld"]
+  cmd = meld "$LOCAL" "$MERGED" "$REMOTE" --output "$MERGED"
+
+[difftool "meld"]
+  cmd = meld "$LOCAL" "$REMOTE"
+
+[mergetool]
+  prompt = false
+
+[difftool]
+  prompt = false
+
+[init]
+	defaultBranch = master
+[push]
+	followTags = true
+[lfs]
+	concurrenttransfers = 3
+[lfs "customtransfer.xet"]
+	path = git-xet
+	args = transfer
+	concurrent = true
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process

@@ -1,0 +1,7 @@
+*
+!.gitignore
+!.bashrc
+!.hushlogin
+!.gitignore_global
+!.gitconfig
+!.git-completion.bash

@@ -1,0 +1,21 @@
+{
+  "extends": "default",
+  "meta": {
+    "name": "base",
+    "description": "Shared coding environment: runtime groups and common filesystem access"
+  },
+  "groups": {
+    "include": ["go_runtime", "git_config"]
+  },
+  "filesystem": {
+    "allow": ["$HOME/.cache", "$HOME/tmp", "/tmp"],
+    "read": ["/proc"],
+    "read_file": []
+  },
+  "environment": {
+    "allow_vars": ["PATH", "HOME", "TERM", "LANG"]
+  },
+  "workdir": {
+    "access": "readwrite"
+  }
+}

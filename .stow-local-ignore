@@ -1,0 +1,41 @@
+# Comments and blank lines are allowed.
+
+RCS
+.+,v
+
+CVS
+
+# CVS conflict files / emacs lock files
+
+\.\#.+
+\.cvsignore
+
+\.svn
+\_darcs
+\.hg
+
+\.git
+\.gitignore
+
+# emacs backup files
+
+.+~
+
+# emacs autosave files
+
+\#.\*\#
+
+^/README._
+^/LICENSE._
+^/COPYING
+^/AGENTS.md
+
+\.gitmodules
+
+^/README.md
+
+\.ssh/known_hosts.*
+
+^/Dockerfile
+^/docs
+^Makefile
