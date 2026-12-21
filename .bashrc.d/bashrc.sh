@@ -38,6 +38,7 @@ alias h='herdr'
 alias hr='herdr --remote'
 alias diskspeed='dd if=/dev/zero of=tempfile bs=1G count=1 oflag=sync'
 alias diskfree='df -h | grep -v overlay | grep -v k3s | grep -v kubelet'
+alias serve='npx serve .'
 
 export EDITOR=nvim
 
