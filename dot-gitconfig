@@ -1,18 +1,16 @@
 [user]
 	email = email@example.com
 	name = examplename
+
+[http]
+  sslVerify = false
+
 [core]
 	excludesFile = ~/.gitignore_global
 	editor = nvim
 
 [alias]
 	permission-reset = !git diff -p -R --no-ext-diff --no-color | grep -E \"^(diff|(old|new) mode)\" --color=never | git apply
-
-[url "git@github.com:"]
-	insteadOf = https://github.com/
-
-[url "git@gitlab.com:"]
-	insteadOf = https://gitlab.com/
 
 [diff]
   tool = meld
@@ -48,3 +46,7 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
+
+[credential "https://github.com"]
+  helper = 
+  helper = !/usr/bin/gh auth git-credential

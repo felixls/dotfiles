@@ -9,8 +9,8 @@ asdf plugin add golang
 asdf install golang 1.27.2
 
 asdf plugin add nodejs
-asdf install nodejs 24.12.0
-asdf set nodejs 24.12.0
+asdf install nodejs 26.15.1
+asdf set nodejs 26.15.1
 
 asdf plugin add helm
 asdf install helm latest

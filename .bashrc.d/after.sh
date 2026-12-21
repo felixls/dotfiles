@@ -37,14 +37,16 @@ else
 fi
 
 # kubectl completion (cached, regenerated in background)
-if [ -z "$KUBECTL_READY" ]; then
-	_kubectl_cache="$HOME/.cache/kubectl-completion.bash"
-	[ -f "$_kubectl_cache" ] && . "$_kubectl_cache"
-	(kubectl completion bash | sed s/kubectl/k/g >"$_kubectl_cache" 2>/dev/null) &
-	disown
-	unset _kubectl_cache
-else
-	unset KUBECTL_READY
+if command -v kubectl &>/dev/null; then
+	if [ -z "$KUBECTL_READY" ]; then
+		_kubectl_cache="$HOME/.cache/kubectl-completion.bash"
+		[ -f "$_kubectl_cache" ] && . "$_kubectl_cache"
+		(kubectl completion bash | sed s/kubectl/k/g >"$_kubectl_cache" 2>/dev/null) &
+		disown
+		unset _kubectl_cache
+	else
+		unset KUBECTL_READY
+	fi
 fi
 
 # dig via rootless podman (auto-builds if image doesn't exist)
